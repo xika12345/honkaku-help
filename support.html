@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="技术支持 · 本格日语" data-title-en="Support · Honkaku Japanese">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>技术支持 · 本格日语</title>
+  <meta name="description" content="本格日语（Honkaku Japanese）技术支持、常见问题排查、进度备份迁移说明与联系邮箱。" />
+  
+  <style>
+:root {
+  --paper: #f0e8da;
+  --surface: #f7f1e6;
+  --ink: #1c1917;
+  --muted: #5c534a;
+  --rule: #d5c9b6;
+  --accent: #9e3e34;
+  --accent-soft: rgba(158, 62, 52, 0.1);
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #100f0d;
+    --surface: #191714;
+    --ink: #efe6d7;
+    --muted: #b3a797;
+    --rule: #322d27;
+    --accent: #da8472;
+    --accent-soft: rgba(218, 132, 114, 0.14);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family:
+    "Songti SC", "Noto Serif SC", "Hiragino Mincho ProN", "Yu Mincho",
+    Georgia, "Times New Roman", serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  opacity: 0.82;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--accent);
+  border-radius: 5px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+.nav-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav-links a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.lang-switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.28;
+  font-weight: 600;
+}
+
+.lead {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 28px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+}
+
+.section {
+  margin: 28px 0;
+}
+
+.section h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section p {
+  margin: 0 0 12px;
+}
+
+.section ul,
+.section ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.section li {
+  margin-bottom: 6px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.card {
+  display: block;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.contact-box {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  margin: 16px 0;
+}
+
+.faq-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq-item:last-child {
+  border-bottom: 0;
+}
+
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+}
+
+footer p {
+  margin: 4px 0;
+}
+
+/* Progressive enhancement: without JS both languages remain readable;
+   with lang.js active, only the selected language block is shown. */
+html[data-active-lang="zh"] [data-lang-block="en"],
+html[data-active-lang="en"] [data-lang-block="zh"] {
+  display: none;
+}
+
+html:not([data-active-lang]) [data-lang-block="en"] {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 2px dashed var(--rule);
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="seal" aria-hidden="true">本</span>
+        <span data-lang-block="zh">本格日语</span>
+        <span data-lang-block="en">Honkaku Japanese</span>
+      </a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Navigation">
+          <a href="./privacy.html">
+            <span data-lang-block="zh">隐私政策</span>
+            <span data-lang-block="en">Privacy</span>
+          </a>
+          <a href="./support.html" aria-current="page">
+            <span data-lang-block="zh">技术支持</span>
+            <span data-lang-block="en">Support</span>
+          </a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <article data-lang-block="zh">
+        <p class="eyebrow">Technical Support</p>
+        <h1>本格日语 技术支持</h1>
+        <p class="lead">如果您在使用「本格日语」（五十音、N0 及 N5–N1 词汇学习）过程中遇到任何问题，或有词条释义、发音与交互建议，欢迎随时联系我们。</p>
+
+        <section class="section">
+          <h2>联系我们</h2>
+          <div class="contact-box">
+            <p><strong>支持邮箱</strong>：<a href="mailto:help@zhiyulabs.com">help@zhiyulabs.com</a></p>
+            <p><strong>开发者</strong>：杭州知屿云科技有限公司</p>
+            <p>来信时建议附带：应用版本号（可在 iOS「设置 → 本格日语」查看）、iOS 系统版本、具体课程/词条名称及问题现象，我们通常会在 2 个工作日内回复。</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>常见问题</h2>
+
+          <div class="faq-item">
+            <h3>1. 学习进度保存在哪里？换设备怎么迁移？</h3>
+            <p>所有学习记录、收藏、错题本与复习计划均仅保存在您的设备本地。更换设备前，请打开应用内「设置 → 导出进度」将完整 JSON 备份保存到「文件」或个人网盘；在新设备安装后进入「设置 → 导入进度」选择该文件即可完整恢复。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>2. 离线状态能否播放单词与例句发音？如果没有声音怎么办？</h3>
+            <p>课程单词与例句音频已内置在安装包中，断网也可正常收听。若播放无声，请先检查 iPhone 媒体音量与静音开关，并在「设置 → 发音」确认未关闭自动发音；极少数系统语音兜底例句需确保系统已安装日语语音（iOS「设置 → 辅助功能 → 朗读内容 → 声音 → 日语」）。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>3. 开启每日复习提醒后没有收到通知？</h3>
+            <p>请在应用内「设置」确认已开启复习提醒并设定时间，同时在 iOS「设置 → 通知 → 本格日语」中开启「允许通知」。复习提醒采用纯本地通知排期，不依赖网络连接。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>4. 如何查看应用版本、词典数据来源与开源许可？</h3>
+            <p>打开 iPhone 系统「设置」，向下滚动并点击「本格日语」，即可查看当前版本号、词典与例句来源（JMdict / EDRDG CC BY-SA 4.0、Tatoeba CC BY 2.0 FR、Wiktionary 等）、字体与录音署名以及完整声明。</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>隐私与合规</h2>
+          <p>有关本地数据存储与零追踪承诺，请查阅 <a href="./privacy.html">本格日语隐私政策</a>。</p>
+        </section>
+      </article>
+
+      <article data-lang-block="en">
+        <p class="eyebrow">Technical Support</p>
+        <h1>Honkaku Japanese Support</h1>
+        <p class="lead">Need help with Honkaku Japanese (Kana, N0, and N5–N1 offline vocabulary), or have feedback on entries, audio, or study features? Reach out anytime.</p>
+
+        <section class="section">
+          <h2>Contact Us</h2>
+          <div class="contact-box">
+            <p><strong>Support Email</strong>: <a href="mailto:help@zhiyulabs.com">help@zhiyulabs.com</a></p>
+            <p><strong>Developer</strong>: Hangzhou Zhiyuyun Technology Co., Ltd.</p>
+            <p>When writing to us, please include your app version (visible in iOS Settings &rarr; Honkaku Japanese), iOS version, course or word name, and a short description of the issue. We typically reply within 2 business days.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <h3>1. Where is my study progress stored, and how do I move to a new device?</h3>
+            <p>All learning history, favorites, mistake notebook entries, and spaced-repetition intervals are stored locally on your device. Before switching phones, open Settings &rarr; Export Progress inside the app to save a JSON backup file, then import that file on your new device via Settings &rarr; Import Progress.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>2. Can I listen to pronunciation offline? What if I hear no sound?</h3>
+            <p>Yes. Course word and example recordings are bundled inside the app for offline playback. If you hear no audio, check your media volume and mute switch. For the small set of fallback items read by system speech, verify that a Japanese voice is available under iOS Settings &rarr; Accessibility &rarr; Spoken Content &rarr; Voices &rarr; Japanese.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>3. Why did my daily review reminder not appear?</h3>
+            <p>Confirm that Daily Review Reminder is turned on in the app's Settings screen and that notifications are enabled under iOS Settings &rarr; Notifications &rarr; Honkaku Japanese. Reminders are scheduled locally on-device and work offline.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>4. Where can I view app version, data sources, and open-source licenses?</h3>
+            <p>Open the iOS Settings app, scroll to Honkaku Japanese, and review the Version, Data Sources (including JMdict / EDRDG CC BY-SA 4.0, Tatoeba CC BY 2.0 FR, and Wiktionary), font/audio credits, and Notice screens.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Privacy &amp; Compliance</h2>
+          <p>For full details on local-only storage and zero tracking, read our <a href="./privacy.html">Privacy Policy</a>.</p>
+        </section>
+      </article>
+    </main>
+
+    <footer>
+      <p data-lang-block="zh">&copy; 2026 杭州知屿云科技有限公司 · 本格日语</p>
+      <p data-lang-block="en">&copy; 2026 Hangzhou Zhiyuyun Technology Co., Ltd. · Honkaku Japanese</p>
+      <!-- Deploy note for zhiyulabs.cn: insert approved MIIT ICP filing link below once issued. -->
+    </footer>
+  </div>
+  <script>
+(function () {
+  var STORAGE_KEY = 'honkaku_site_lang';
+  var VALID = { zh: 'zh-CN', en: 'en' };
+
+  if (document.documentElement.hasAttribute('data-title-ja')) VALID.ja = 'ja';
+
+  function supports(value) {
+    return Object.prototype.hasOwnProperty.call(VALID, value);
+  }
+
+  function readQueryLang() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get('lang') || '').toLowerCase();
+      if (supports(q)) return q;
+    } catch (_err) {
+      // Ignore malformed query strings.
+    }
+    return null;
+  }
+
+  function readStoredLang() {
+    try {
+      var stored = window.localStorage.getItem(STORAGE_KEY);
+      if (supports(stored)) return stored;
+    } catch (_err) {
+      // Ignore storage access errors in private browsing.
+    }
+    return null;
+  }
+
+  function applyLang(lang, persist) {
+    var resolved = VALID[lang] ? lang : 'zh';
+    var root = document.documentElement;
+    root.setAttribute('data-active-lang', resolved);
+    root.setAttribute('lang', VALID[resolved]);
+
+    var titleAttr = 'data-title-' + resolved;
+    var nextTitle = root.getAttribute(titleAttr);
+    if (nextTitle) {
+      document.title = nextTitle;
+    }
+
+    var buttons = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var btn = buttons[i];
+      var isCurrent = btn.getAttribute('data-set-lang') === resolved;
+      btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+    }
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, resolved);
+      } catch (_err) {
+        // Ignore storage write errors.
+      }
+    }
+  }
+
+  function init() {
+    var initial = readQueryLang() || readStoredLang() || 'zh';
+    applyLang(initial, false);
+
+    var buttons = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      buttons[i].addEventListener('click', function (event) {
+        var target = event.currentTarget;
+        var next = target.getAttribute('data-set-lang');
+        applyLang(next, true);
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

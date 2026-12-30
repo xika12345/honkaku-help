@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="隐私政策 · 本格日语" data-title-en="Privacy Policy · Honkaku Japanese">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>隐私政策 · 本格日语</title>
+  <meta name="description" content="本格日语（Honkaku Japanese）隐私政策：学习进度与偏好仅保存在设备本地，不收集或上传个人数据。" />
+  
+  <style>
+:root {
+  --paper: #f0e8da;
+  --surface: #f7f1e6;
+  --ink: #1c1917;
+  --muted: #5c534a;
+  --rule: #d5c9b6;
+  --accent: #9e3e34;
+  --accent-soft: rgba(158, 62, 52, 0.1);
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #100f0d;
+    --surface: #191714;
+    --ink: #efe6d7;
+    --muted: #b3a797;
+    --rule: #322d27;
+    --accent: #da8472;
+    --accent-soft: rgba(218, 132, 114, 0.14);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family:
+    "Songti SC", "Noto Serif SC", "Hiragino Mincho ProN", "Yu Mincho",
+    Georgia, "Times New Roman", serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  opacity: 0.82;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--accent);
+  border-radius: 5px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+.nav-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav-links a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.lang-switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.28;
+  font-weight: 600;
+}
+
+.lead {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 28px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+}
+
+.section {
+  margin: 28px 0;
+}
+
+.section h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section p {
+  margin: 0 0 12px;
+}
+
+.section ul,
+.section ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.section li {
+  margin-bottom: 6px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.card {
+  display: block;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.contact-box {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  margin: 16px 0;
+}
+
+.faq-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq-item:last-child {
+  border-bottom: 0;
+}
+
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+}
+
+footer p {
+  margin: 4px 0;
+}
+
+/* Progressive enhancement: without JS both languages remain readable;
+   with lang.js active, only the selected language block is shown. */
+html[data-active-lang="zh"] [data-lang-block="en"],
+html[data-active-lang="en"] [data-lang-block="zh"] {
+  display: none;
+}
+
+html:not([data-active-lang]) [data-lang-block="en"] {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 2px dashed var(--rule);
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="seal" aria-hidden="true">本</span>
+        <span data-lang-block="zh">本格日语</span>
+        <span data-lang-block="en">Honkaku Japanese</span>
+      </a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Navigation">
+          <a href="./privacy.html" aria-current="page">
+            <span data-lang-block="zh">隐私政策</span>
+            <span data-lang-block="en">Privacy</span>
+          </a>
+          <a href="./support.html">
+            <span data-lang-block="zh">技术支持</span>
+            <span data-lang-block="en">Support</span>
+          </a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <article data-lang-block="zh">
+        <p class="eyebrow">Privacy Policy</p>
+        <h1>本格日语 隐私政策</h1>
+        <div class="meta">
+          <span>应用名称：本格日语（Honkaku Japanese）</span>
+          <span>开发者：杭州知屿云科技有限公司</span>
+          <span>生效日期：2026-12-17</span>
+        </div>
+
+        <section class="section">
+          <h2>一、核心承诺</h2>
+          <p>杭州知屿云科技有限公司（以下简称「我们」）开发并运营「本格日语」。我们尊重并保护您的隐私：<strong>本格日语是一款纯本地运行的离线日语五十音与词汇学习工具，不要求注册账号，不收集、不上传、不共享、也不出售您的任何个人数据。</strong></p>
+        </section>
+
+        <section class="section">
+          <h2>二、我们不收集的信息</h2>
+          <ul>
+            <li>不收集姓名、手机号、电子邮箱、身份证件或其他身份识别信息。</li>
+            <li>不收集设备广告标识符（IDFA）、精确或粗略地理位置、通讯录、照片或剪切板历史。</li>
+            <li>不包含任何第三方广告 SDK、行为统计分析 SDK 或跨应用追踪代码（App 隐私清单声明 <code>NSPrivacyTracking = false</code>）。</li>
+            <li>不请求相机、麦克风、相册、定位、通讯录或 App 追踪透明度（ATT）权限。</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>三、仅在您设备本地保存的数据</h2>
+          <p>为保障离线学习体验，以下数据仅通过系统本地存储保存在您的设备中，我们无法访问，也不会传输至任何服务器：</p>
+          <ul>
+            <li><strong>学习记录与间隔复习状态</strong>：已学假名与词条、复习到期时间、连续学习记录、收藏词条、错题本及自定义助记。</li>
+            <li><strong>应用偏好设置</strong>：当前选择的课程级别、每日新词/复习目标、日语字体、注音显示、字号、外观模式及朗读语速。</li>
+            <li><strong>手动导出与导入备份</strong>：当您在「设置」中主动导出学习进度时，应用仅在您明确触发系统分享或文件保存后生成本地 JSON 备份文件，备份去向完全由您控制。</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>四、系统权限与本机能力说明</h2>
+          <ul>
+            <li><strong>本地通知（可选）</strong>：仅当您主动在「设置」中开启「每日复习提醒」并授予系统通知权限时，应用才会在设备本地排期提醒通知；不涉及远程推送服务器，也不采集设备推送令牌。您可以随时在应用内或 iOS「设置 → 通知」中关闭。</li>
+            <li><strong>音频播放与系统语音朗读</strong>：课程单词与例句音频内置于安装包离线播放，个别兜底朗读调用设备本地系统语音引擎（TTS）；应用不会开启麦克风，也不会录制或上传任何声音。</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>五、数据管理与删除</h2>
+          <p>您对本机学习数据拥有完全控制权：可随时在应用内导出备份、在「设置」中清空学习进度，或直接卸载应用以永久清除设备上的全部本地数据。</p>
+        </section>
+
+        <section class="section">
+          <h2>六、未成年人保护</h2>
+          <p>本应用面向大众提供日语词汇学习辅助，且不主动收集任何用户（含未满 14 周岁儿童及未满 13 周岁未成年人）的个人信息。如监护人有任何疑问，欢迎随时通过下方邮箱联系我们。</p>
+        </section>
+
+        <section class="section">
+          <h2>七、政策更新与联系我们</h2>
+          <p>如后续版本因新增功能需要调整本隐私政策，我们将在本页面更新生效日期并清晰说明变更内容。</p>
+          <div class="contact-box">
+            <p><strong>开发者主体</strong>：杭州知屿云科技有限公司</p>
+            <p><strong>隐私与支持邮箱</strong>：<a href="mailto:help@zhiyulabs.com">help@zhiyulabs.com</a></p>
+            <p>如需使用帮助或问题排查，请访问 <a href="./support.html">技术支持页面</a>。</p>
+          </div>
+        </section>
+      </article>
+
+      <article data-lang-block="en">
+        <p class="eyebrow">Privacy Policy</p>
+        <h1>Honkaku Japanese Privacy Policy</h1>
+        <div class="meta">
+          <span>App: Honkaku Japanese</span>
+          <span>Developer: Hangzhou Zhiyuyun Technology Co., Ltd.</span>
+          <span>Effective Date: December 17, 2026</span>
+        </div>
+
+        <section class="section">
+          <h2>1. Summary</h2>
+          <p>Honkaku Japanese is developed by Hangzhou Zhiyuyun Technology Co., Ltd. ("we", "us"). <strong>Honkaku Japanese is an offline-first Japanese kana and vocabulary study app. It requires no account and does not collect, transmit, share, or sell any personal data.</strong></p>
+        </section>
+
+        <section class="section">
+          <h2>2. Data We Do Not Collect</h2>
+          <ul>
+            <li>No personal identifiers such as name, phone number, email address, or account credentials.</li>
+            <li>No advertising identifiers (IDFA), location data, contacts, photos, or clipboard history.</li>
+            <li>No third-party advertising SDKs, analytics trackers, or cross-app tracking (<code>NSPrivacyTracking = false</code>).</li>
+            <li>No requests for camera, microphone, photo library, location, contacts, or App Tracking Transparency permissions.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>3. On-Device Data Only</h2>
+          <p>All app state is stored strictly on your device and never leaves your device unless you explicitly export a backup:</p>
+          <ul>
+            <li><strong>Study Progress</strong>: learned kana and vocabulary, spaced-repetition schedules, study streaks, favorites, mistake notebook, and personal notes.</li>
+            <li><strong>Preferences</strong>: active course level, daily study and review goals, Japanese typeface, furigana toggle, text size, appearance mode, and playback speed.</li>
+            <li><strong>User-Initiated Backup Export/Import</strong>: when you tap Export in Settings, the app generates a local JSON backup solely for the destination you choose via the system share sheet or Files picker.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>4. Optional Permissions &amp; Device Capabilities</h2>
+          <ul>
+            <li><strong>Local Notifications (Optional)</strong>: requested only if you enable Daily Review Reminder in Settings. Reminders are scheduled locally on-device with no remote push server or push token collection. You can disable notifications anytime in the app or iOS Settings.</li>
+            <li><strong>Audio &amp; System Speech</strong>: course audio clips are bundled offline in the app, with system text-to-speech used only as an on-device fallback. The app never accesses the microphone or records audio.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>5. Your Control &amp; Data Deletion</h2>
+          <p>You can export your study data, clear progress inside Settings, or uninstall the app at any time to permanently erase all local data from your device.</p>
+        </section>
+
+        <section class="section">
+          <h2>6. Children's Privacy</h2>
+          <p>Because Honkaku Japanese collects no personal information from any user, it does not knowingly collect personal data from children under 13 (or under 14 where applicable).</p>
+        </section>
+
+        <section class="section">
+          <h2>7. Updates &amp; Contact</h2>
+          <p>If future versions change how data is handled, we will update this page and its effective date before releasing the change.</p>
+          <div class="contact-box">
+            <p><strong>Developer</strong>: Hangzhou Zhiyuyun Technology Co., Ltd.</p>
+            <p><strong>Email</strong>: <a href="mailto:help@zhiyulabs.com">help@zhiyulabs.com</a></p>
+            <p>For troubleshooting or feedback, visit our <a href="./support.html">Support page</a>.</p>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer>
+      <p data-lang-block="zh">&copy; 2026 杭州知屿云科技有限公司 · 本格日语</p>
+      <p data-lang-block="en">&copy; 2026 Hangzhou Zhiyuyun Technology Co., Ltd. · Honkaku Japanese</p>
+      <!-- Deploy note for zhiyulabs.cn: insert approved MIIT ICP filing link below once issued. -->
+    </footer>
+  </div>
+  <script>
+(function () {
+  var STORAGE_KEY = 'honkaku_site_lang';
+  var VALID = { zh: 'zh-CN', en: 'en' };
+
+  if (document.documentElement.hasAttribute('data-title-ja')) VALID.ja = 'ja';
+
+  function supports(value) {
+    return Object.prototype.hasOwnProperty.call(VALID, value);
+  }
+
+  function readQueryLang() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get('lang') || '').toLowerCase();
+      if (supports(q)) return q;
+    } catch (_err) {
+      // Ignore malformed query strings.
+    }
+    return null;
+  }
+
+  function readStoredLang() {
+    try {
+      var stored = window.localStorage.getItem(STORAGE_KEY);
+      if (supports(stored)) return stored;
+    } catch (_err) {
+      // Ignore storage access errors in private browsing.
+    }
+    return null;
+  }
+
+  function applyLang(lang, persist) {
+    var resolved = VALID[lang] ? lang : 'zh';
+    var root = document.documentElement;
+    root.setAttribute('data-active-lang', resolved);
+    root.setAttribute('lang', VALID[resolved]);
+
+    var titleAttr = 'data-title-' + resolved;
+    var nextTitle = root.getAttribute(titleAttr);
+    if (nextTitle) {
+      document.title = nextTitle;
+    }
+
+    var buttons = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var btn = buttons[i];
+      var isCurrent = btn.getAttribute('data-set-lang') === resolved;
+      btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+    }
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, resolved);
+      } catch (_err) {
+        // Ignore storage write errors.
+      }
+    }
+  }
+
+  function init() {
+    var initial = readQueryLang() || readStoredLang() || 'zh';
+    applyLang(initial, false);
+
+    var buttons = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      buttons[i].addEventListener('click', function (event) {
+        var target = event.currentTarget;
+        var next = target.getAttribute('data-set-lang');
+        applyLang(next, true);
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
